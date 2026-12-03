@@ -23,8 +23,14 @@ const baseQuery = fetchBaseQuery({
     }
 })
 
+// Refresh отправляем с cookie, без Authorization с истёкшим access token.
+const refreshQuery = fetchBaseQuery({
+    baseUrl: "https://my.calendar-web.ru/api/",
+    credentials: "include",
+});
+
 const requestRefresh = async (queryApi: BaseQueryApi) => {
-    const result = await baseQuery(
+    const result = await refreshQuery(
         {
             url: "auth/refresh",
             method: "POST",
