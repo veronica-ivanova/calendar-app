@@ -9,8 +9,10 @@ import type { RootState } from "../store";
 import {clearSession, setAccessToken} from "../features/auth/authSlice.ts";
 import type {LoginResponse} from "../../types/types.ts";
 
+const API_BASE_URL = "https://my.calendar-web.ru/api/";
+
 const baseQuery = fetchBaseQuery({
-    baseUrl: "https://my.calendar-web.ru/api/",
+    baseUrl: API_BASE_URL,
     credentials: "include",
 
     prepareHeaders: (headers, { getState }) => {
@@ -25,7 +27,7 @@ const baseQuery = fetchBaseQuery({
 
 // Refresh отправляем с cookie, без Authorization с истёкшим access token.
 const refreshQuery = fetchBaseQuery({
-    baseUrl: "https://my.calendar-web.ru/api/",
+    baseUrl: API_BASE_URL,
     credentials: "include",
 });
 
