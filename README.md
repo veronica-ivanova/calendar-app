@@ -1,73 +1,48 @@
-# React + TypeScript + Vite
+# Calendar App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Веб-приложение для планирования задач в календаре на React и TypeScript.
+Позволяет создавать задачи, отслеживать их выполнение, выполнять поиск и фильтрацию.
 
-Currently, two official plugins are available:
+[Открыть приложение](https://my.calendar-web.ru)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Основная функциональность
 
-## React Compiler
+- **Регистрация и авторизация** — вход по email и паролю, валидация форм и восстановление сессии.
+- **Календарь** — просмотр задач по месяцам, переключение между месяцами и быстрый переход к сегодняшнему дню.
+- **Загрузка задач** — получение данных с сервера для отображаемого периода.
+- **Задачи на день** — просмотр списка задач с указанием времени и раскрываемым описанием.
+- **Управление задачами** — создание, редактирование и удаление задач с названием, описанием и временем.
+- **Статус выполнения** — отметка выполненных задач и возможность вернуть их в работу.
+- **Видимость и фильтрация** — выбор приватной или публичной видимости, фильтр публичных задач и счётчики.
+- **Поиск** — поиск по всем месяцам с переходом к дате выбранной задачи и подгрузкой результатов при прокрутке.
+- **Темы оформления** — переключение светлой и тёмной темы с сохранением выбора.
+- **Обработка состояний** — отображение загрузки, ошибок запросов и блокировка форм во время отправки.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Технологии
 
-## Expanding the ESLint configuration
+- **React 19 и TypeScript** — компонентный интерфейс и типизация данных.
+- **Redux Toolkit** — управление состоянием авторизации.
+- **RTK Query** — работа с REST API, кеширование и обновление данных.
+- **React Router** — маршрутизация и защищённые страницы.
+- **React Hook Form** — формы регистрации и входа с валидацией.
+- **CSS Modules и CSS-переменные** — стилизация компонентов и темы оформления.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Запуск в режиме разработки
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+npm i
+npm run dev
 ```
+### Подключение к серверу
+
+Проект содержит клиентскую часть. Для авторизации и работы с задачами необходим доступ к backend API.
+
+## Особенности реализации
+
+- Календарная сетка рассчитывается собственным хуком `useCalendar` без сторонней библиотеки календаря.
+- После изменения задач RTK Query обновляет связанные списки через инвалидацию кеша.
+- При истечении access token выполняются обновление токена и повтор запроса. Параллельные запросы используют общий запрос обновления сессии.
+- Поиск использует debounce на 300 мс и постраничную загрузку результатов.
+- Создание и редактирование задач используют общий компонент формы.
+- При работе с датами учитывается часовой пояс браузера.
